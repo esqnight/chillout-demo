@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чилаут — кофейня в Ачинске: вафли, завтраки, кофе (демо)</title>
+<meta name="description" content="Кофейня «Чилаут» в Ачинске: завтраки, гонконгские вафли, кофе, десерты, настольные игры и спорт на большом экране.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--choc:#2B1810;--choc2:#4A2618;--gold:#F2A93B;--butter:#FFEFC2;--milk:#FFF9EC;--berry:#7A2E3A;--ink:#2B1810;--r:22px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Onest,system-ui,sans-serif;background:var(--milk);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.demo{background:var(--berry);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,249,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid #ecdcb8}
+.bar{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font-family:Unbounded;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+.logo i{font-style:normal;color:var(--gold);text-shadow:0 0 0 var(--choc)}
+nav{display:flex;gap:22px;font-weight:500;font-size:15px}
+nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 15px Onest;padding:13px 24px;border-radius:99px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--choc)}.btn-gold:hover{background:#ffbd5c}
+.btn-dark{background:var(--choc);color:var(--butter)}.btn-dark:hover{background:var(--choc2)}
+.btn-line{border:2px solid currentColor;background:none}
+.cartbtn{position:relative}
+.cartbtn b{background:var(--choc);color:var(--gold);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.phone{font-weight:700;text-decoration:none;white-space:nowrap}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+
+/* hero: bubble-waffle pattern */
+.hero{position:relative;overflow:hidden;background:var(--butter)}
+.hero:before{content:"";position:absolute;inset:0;background:
+radial-gradient(circle at 50% 50%,rgba(242,169,59,.55) 0 11px,transparent 12px) 0 0/34px 34px,
+radial-gradient(circle at 50% 50%,rgba(242,169,59,.55) 0 11px,transparent 12px) 17px 17px/34px 34px;
+-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 85%);mask-image:linear-gradient(100deg,transparent 35%,#000 85%);animation:drift 40s linear infinite}
+@keyframes drift{to{background-position:34px 0,51px 17px}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;padding-top:72px;padding-bottom:80px}
+.hero h1{font-size:clamp(34px,5.4vw,66px);font-weight:800}
+.hero p.lead{font-size:19px;max-width:520px;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hours{background:var(--choc);color:var(--butter);border-radius:var(--r);padding:26px;box-shadow:12px 12px 0 var(--gold);animation:pop .8s .1s both cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) rotate(-2deg)}}
+.hours h2{font-size:20px;margin-bottom:12px}
+.hours p{font-size:15px;opacity:.9}.hours strong{display:block;font-size:26px;color:var(--gold);font-family:Unbounded;margin:6px 0}
+.open{display:inline-block;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;background:#2d7a46;color:#fff;margin-bottom:10px}
+.open.off{background:#8a3b3b}
+
+section{padding:84px 0}
+.h2{font-size:clamp(26px,3.6vw,42px);font-weight:700;margin-bottom:10px}
+.sub{max-width:620px;opacity:.8;margin-bottom:34px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 2px 0 #ecdcb8,0 14px 30px -18px rgba(43,24,16,.35)}
+.card .ic{font-size:30px;width:56px;height:56px;border-radius:50%;background:var(--butter);display:grid;place-items:center;margin-bottom:14px}
+.card h3{font-size:17px;margin-bottom:8px}.card p{font-size:15px;opacity:.82}
+
+/* menu */
+#menu{background:var(--choc);color:var(--butter)}
+#menu .sub{opacity:.75}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:22px;scrollbar-width:thin}
+.tab{flex:none;background:transparent;color:var(--butter);border:2px solid #6b4430;border-radius:99px;padding:9px 18px;font:500 15px Onest;cursor:pointer}
+.tab[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--choc);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.item{background:var(--choc2);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:6px}
+.item h3{font-family:Onest;font-size:18px;font-weight:700;letter-spacing:0}
+.item p{font-size:14px;opacity:.7;flex:1}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.add{background:var(--gold);color:var(--choc);border:0;border-radius:99px;font:700 14px Onest;padding:9px 16px;cursor:pointer;transition:transform .12s}
+.add:hover{background:#ffbd5c}.add.ok{transform:scale(1.08);background:#fff}
+.note{font-size:13px;opacity:.6;margin-top:20px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.why .card{background:var(--butter);box-shadow:none}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ph{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;display:grid;place-items:end start;padding:14px;color:#fff;font-weight:700;font-size:14px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph span{position:relative;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.ph:nth-child(odd){background:linear-gradient(135deg,#c9822a,#5a2e17)}.ph:nth-child(even){background:linear-gradient(135deg,#7a2e3a,#2b1810)}
+
+/* contacts */
+#contacts{background:var(--butter)}
+.cont{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cont dl{display:grid;gap:16px}.cont dt{font-weight:700;font-size:14px;opacity:.65}.cont dd{font-size:19px}
+.cont .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+footer{background:var(--choc);color:var(--butter);font-size:14px;padding:26px 0;opacity:.95}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* cart drawer */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.ov.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--milk);z-index:50;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column}
+aside.on{transform:none}
+aside .hd{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #ecdcb8}
+aside .hd h2{font-size:18px}
+aside .bd{flex:1;overflow:auto;padding:16px 20px}
+aside .ft{padding:16px 20px;border-top:1px solid #ecdcb8;background:#fff}
+.x{background:none;border:0;font-size:28px;cursor:pointer;line-height:1}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #dccaa0;font-size:15px}
+.row small{display:block;opacity:.6}
+.qty{display:flex;align-items:center;gap:8px;flex:none}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--choc);background:#fff;cursor:pointer;font-size:16px}
+.empty{text-align:center;opacity:.7;padding:40px 0}
+label.f{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+select,textarea,input[type=time]{width:100%;font:16px Onest;padding:10px 12px;border:1.5px solid #cdb98c;border-radius:12px;background:#fff}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin-bottom:12px}
+.res{display:none;background:var(--butter);border-radius:14px;padding:14px;font-size:14px;white-space:pre-wrap;margin-top:12px;max-height:180px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--choc);color:var(--butter);padding:12px 20px;border-radius:99px;z-index:60;transition:.3s;font-size:14px}
+.toast.on{transform:translate(-50%,0)}
+
+@media(max-width:860px){
+ nav{position:absolute;top:64px;left:0;right:0;background:var(--milk);flex-direction:column;gap:0;padding:8px 20px 16px;border-bottom:1px solid #ecdcb8;display:none}
+ nav.on{display:flex}nav a{padding:12px 0}
+ .burger{display:block}.phone{display:none}
+ .hero .wrap,.cont{grid-template-columns:1fr}
+ .hero .wrap{padding-top:44px;padding-bottom:56px}
+ .gal{grid-template-columns:1fr 1fr}
+ section{padding:60px 0}
+ .hours{box-shadow:8px 8px 0 var(--gold)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Демонстрационная версия сайта. Не является официальным сайтом кофейни без согласования с владельцем.</div>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#top">Чил<i>а</i>ут</a>
+  <button class="burger" id="burger" aria-label="Открыть меню навигации" aria-expanded="false">☰</button>
+  <nav id="nav" aria-label="Основная навигация">
+   <a href="#about">Что у нас</a><a href="#menu">Меню</a><a href="#why">Почему мы</a><a href="#gallery">Галерея</a><a href="#contacts">Контакты</a>
+  </nav>
+  <a class="phone" href="tel:+79233525081">+7 (923) 352-50-81</a>
+  <button class="btn btn-gold cartbtn" id="openCart">Мой заказ <b id="cnt">0</b></button>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Вафли и кофе — лучшее сочетание в Ачинске</h1>
+   <p class="lead">Гонконгские вафли с мороженым и топпингами, завтраки весь день, ароматный кофе и десерты. А ещё аэрохоккей, PlayStation 5 и спорт на большом экране.</p>
+   <div class="cta">
+    <a class="btn btn-dark" href="#menu">Выбрать из меню</a>
+    <a class="btn btn-line" href="tel:+79233525081">Позвонить</a>
+   </div>
+  </div>
+  <div class="hours" id="hoursCard">
+   <span class="open" id="openState">Часы работы</span>
+   <h2>Ждём вас</h2>
+   <strong>10:00 – 21:00</strong>
+   <p>Ачинск, 3 микрорайон, строение 30«Б»</p>
+  </div>
+ </div>
+</div>
+
+<section id="about"><div class="wrap">
+ <h2 class="h2">Что у нас можно попробовать</h2>
+ <p class="sub">Семейная кофейня, где найдётся повод встретиться: поесть, согреться кофе или поиграть с друзьями.</p>
+ <div class="svc">
+  <div class="card"><div class="ic">🍳</div><h3>Завтраки</h3><p>Омлеты, драники, сырники, каши и хрустящий круассан. Завтраки подаём весь день.</p></div>
+  <div class="card"><div class="ic">🧇</div><h3>Гонконгские и венские вафли</h3><p>Хрустящая вафля с кремом, мороженым, топпингами и ягодами — девять фирменных вкусов.</p></div>
+  <div class="card"><div class="ic">☕</div><h3>Кофе, чай, коктейли</h3><p>Классический кофе, раф со вкусами, фирменные чаи и молочные коктейли.</p></div>
+  <div class="card"><div class="ic">🎮</div><h3>Игры и спорт</h3><p>Аэрохоккей, настольный футбол, PlayStation 5, настольные игры, вечера «Мафии» и трансляции матчей.</p></div>
+ </div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+ <h2 class="h2">Меню</h2>
+ <p class="sub">Нажмите на цену, чтобы добавить позицию в заказ. Заказ можно отправить кофейне сообщением во ВКонтакте или позвонить.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="grid" id="grid"></div>
+ <p class="note">Позиции и цены перенесены с фото меню в сообществе кофейни (публикации от 16 октября). Перед запуском сайта владельцу нужно подтвердить актуальность цен.</p>
+</div></section>
+
+<section id="why"><div class="wrap">
+ <h2 class="h2">Почему сюда возвращаются</h2>
+ <p class="sub">Всё, что заявлено в описании кофейни, — без выдуманных наград и цифр.</p>
+ <div class="why">
+  <div class="card"><h3>Одно место на все случаи</h3><p>Утренний кофе, обед, вафли на десерт или вечер с друзьями — не нужно искать другое заведение.</p></div>
+  <div class="card"><h3>Вафли с характером</h3><p>Гонконгские вафли с кремом, мороженым, шоколадом и ягодами: от «Сникерса» до дубайской фисташки.</p></div>
+  <div class="card"><h3>Игры и большие экраны</h3><p>Аэрохоккей, настольный футбол, PS5 и трансляции важных матчей — для компаний и свиданий.</p></div>
+  <div class="card"><h3>Для встреч и праздников</h3><p>Подходит для встреч друзей, корпоративных тимбилдингов и пятничных вечеринок.</p></div>
+ </div>
+</div></section>
+
+<section id="gallery" style="padding-top:0"><div class="wrap">
+ <h2 class="h2">Галерея</h2>
+ <p class="sub">Сюда встанут настоящие фотографии кофейни. Настоящие фото кофейни подставятся из папки <b>img</b> (gallery-1.jpg … gallery-8.jpg). Пока их нет, показаны примеры с пометкой «Фото для примера».</p>
+ <div class="gal" id="gal"></div>
+ </div></section>
+
+<section id="contacts"><div class="wrap cont">
+ <div>
+  <h2 class="h2">Контакты</h2>
+  <dl>
+   <div><dt>Адрес</dt><dd>г. Ачинск, 3 микрорайон, строение 30«Б»</dd></div>
+   <div><dt>Часы работы</dt><dd>10:00 – 21:00</dd></div>
+   <div><dt>Телефон</dt><dd><a href="tel:+79233525081">+7 (923) 352-50-81</a></dd></div>
+  </dl>
+  <div class="acts">
+   <a class="btn btn-dark" href="tel:+79233525081">Позвонить</a>
+   <a class="btn btn-line" href="https://vk.me/club164284733" target="_blank" rel="noopener">Написать во ВКонтакте</a>
+   <a class="btn btn-line" href="https://vk.com/club164284733" target="_blank" rel="noopener">Сообщество ВК</a>
+  </div>
+ </div>
+ <div class="card"><h3>Как найти</h3><p style="margin:10px 0 18px">Откройте адрес на карте и постройте маршрут.</p>
+  <a class="btn btn-gold" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%90%D1%87%D0%B8%D0%BD%D1%81%D0%BA%2C%203%20%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C%2030%D0%91">Открыть на Яндекс Картах</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© Кофейня «Чилаут», Ачинск</span><span>Демо-версия, подготовлена для согласования</span></div></footer>
+
+<div class="ov" id="ov"></div>
+<aside id="cart" aria-label="Заказ" aria-hidden="true">
+ <div class="hd"><h2>Ваш заказ</h2><button class="x" id="closeCart" aria-label="Закрыть">×</button></div>
+ <div class="bd">
+  <div id="lines"></div>
+  <div id="form">
+   <label class="f" for="when">Когда подготовить</label>
+   <select id="when"><option>Приду в кафе, заказ на месте</option><option>Через 15 минут</option><option>Через 30 минут</option><option value="t">К точному времени</option></select>
+   <div id="tw" style="display:none"><label class="f" for="time">Время</label><input type="time" id="time"></div>
+   <label class="f" for="cm">Комментарий</label>
+   <textarea id="cm" rows="2" placeholder="Например: без сахара, на двоих"></textarea>
+  </div>
+  <div class="res" id="res"></div>
+ </div>
+ <div class="ft">
+  <div class="total"><span>Итого</span><span id="sum">0 ₽</span></div>
+  <button class="btn btn-gold" style="width:100%" id="send">Скопировать заказ и написать во ВК</button>
+  <button class="btn btn-line" style="width:100%;margin-top:8px" id="callb">Позвонить: +7 (923) 352-50-81</button>
+ </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const S=[["30 мл",130],["60 мл",150]],A=[["200 мл",160],["350 мл",180]],C=[["200 мл",200],["350 мл",230]];
+const MENU=[
+["Завтраки",[
+["Утро у бабушки","Драники, бекон, сметана, зелень",[["",520]]],
+["Лосось, драники с пашот","Драники, лосось, яйцо пашот",[["",595]]],
+["Омлет с креветками","Омлет с креветками",[["",480]]],
+["Сытый папа","Глазунья, сосиски, грибы, бекон, соус, тост, овощи",[["",515]]],
+["Омлет с лососем и авокадо","Омлет, лосось, авокадо",[["",565]]],
+["Хрустящий круассан","Круассан, скрэмбл с сыром, ветчина, сырный соус, овощной салат",[["",440]]],
+["Фирменные сырники","С джемом и сметаной по вашему выбору — уточняйте у бариста",[["",400]]],
+["Каша манная с фисташкой","",[["",250]]],
+["Каша ячневая с бананом","",[["",250]]],
+["Каша пшённая с орехом пекан","",[["",300]]],
+["Роти с бананом и нутеллой","",[["",320]]]]],
+["Кофе и чай",[
+["Эспрессо","",[["30 мл",130],["60 мл",150]]],
+["Американо","",A],
+["Капучино","",C],
+["Латте","",C],
+["Раф","",[["200 мл",260],["350 мл",300]]],
+["Лавандовый раф","350 мл",[["",360]]],
+["Раф вишня","350 мл",[["",400]]],
+["Капучино арахис","350 мл",[["",400]]],
+["Кедровый латте","350 мл",[["",360]]],
+["Айс крем латте","350 мл",[["",270]]],
+["Горячий шоколад","180 мл",[["",250]]],
+["Заводной апельсин","Фирменный чай",[["",450]]],
+["Кедровый с чагой","Фирменный чай",[["",400]]],
+["Малина мята","Фирменный чай",[["",430]]],
+["Чёрная смородина","Фирменный чай",[["",400]]]]],
+["Гонконгские вафли",[
+["Кислый гном","Ванильная вафля, M&M's, взбитые сливки, мороженое, топпинг «Карамель»",[["",840]]],
+["Летучая мышь","Чёрная вафля, взбитые сливки, мороженое «Клубника», летучие мыши",[["",870]]],
+["Шоколадные опилки","Ванильная вафля, шоколадный крем, взбитые сливки, мороженое",[["",770]]],
+["Баунти","Ванильная вафля, орехи, шоколад, кокосовая стружка, конфета «Баунти»",[["",830]]],
+["Дубайская фисташка","Ванильная вафля, орехи, фисташковое мороженое, малина",[["",845]]],
+["Тропическая мартышка","Ванильная вафля, цукаты, сливки, мороженое, топпинг «Киви/банан»",[["",825]]],
+["Сникерс","Ванильная вафля, орех внутри, сливки, мороженое, солёная карамель",[["",755]]],
+["Хитрый апельсин","Ванильная вафля, белый шоколад, сливки, солёная карамель, апельсин",[["",785]]],
+["Спелая вишня","Чёрная вафля, цукаты, мороженое «Фисташка», белый шоколад, вишня",[["",775]]]]],
+["Десерты и коктейли",[
+["Венские вафли","Классическая белая вафля, начинку добавляете сами",[["",340]]],
+["Мороженое","Ваниль, шоколад, бабл-гам, клубника, сникерс, фисташка",[["",90]]],
+["Торт дня","Уточняйте вкус у бариста",[["",370]]],
+["Чизкейк","",[["",330]]],
+["Классический молочный коктейль","300 мл",[["",265]]],
+["Банановый коктейль","300 мл",[["",300]]],
+["Шоколадка","Нутелла, мороженое, молоко, печенье ОРЕО, топпинг «Шоколад»",[["",580]]],
+["Клубничка","Мороженое «Клубника», молоко, печенье, банан",[["",600]]]]]
+];
+const $=s=>document.querySelector(s),rub=n=>n.toLocaleString("ru-RU")+" ₽";
+let cat=-1,cart=JSON.parse(JSON.stringify({}));
+const tabs=["Все позиции",...MENU.map(m=>m[0])];
+$("#tabs").innerHTML=tabs.map((t,i)=>`<button class="tab" role="tab" data-i="${i-1}" aria-selected="${i==0}">${t}</button>`).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;cat=+b.dataset.i;document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));draw()};
+function draw(){
+ const list=MENU.flatMap((m,ci)=>(cat<0||cat==ci)?m[1].map((it,ii)=>[ci,ii,it]):[]);
+ $("#grid").innerHTML=list.map(([ci,ii,it])=>`<article class="item"><h3>${it[0]}</h3><p>${it[1]}</p><div class="opts">${it[2].map((v,vi)=>`<button class="add" data-k="${ci}.${ii}.${vi}">${v[0]?v[0]+" · ":"+ "}${rub(v[1])}</button>`).join("")}</div></article>`).join("");
+}
+$("#grid").onclick=e=>{const b=e.target.closest(".add");if(!b)return;const k=b.dataset.k;const [c,i,v]=k.split(".");const it=MENU[c][1][i];
+ cart[k]=cart[k]||{n:it[0]+(it[2][v][0]?" ("+it[2][v][0]+")":""),p:it[2][v][1],q:0};cart[k].q++;b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),250);render();toast(it[0]+" — в заказе")};
+function render(){
+ const ks=Object.keys(cart).filter(k=>cart[k].q>0);let sum=0,cnt=0;
+ $("#lines").innerHTML=ks.length?ks.map(k=>{const x=cart[k];sum+=x.p*x.q;cnt+=x.q;return `<div class="row"><div>${x.n}<small>${rub(x.p)}</small></div><div class="qty"><button data-m="${k}" aria-label="Меньше">−</button><b>${x.q}</b><button data-p="${k}" aria-label="Больше">+</button></div></div>`}).join(""):`<div class="empty">Заказ пока пуст.<br>Выберите что-нибудь в меню.</div>`;
+ $("#sum").textContent=rub(sum);$("#cnt").textContent=cnt;$("#form").style.display=ks.length?"block":"none";$("#send").disabled=$("#callb").disabled=false;
+}
+$("#lines").onclick=e=>{const m=e.target.dataset.m,p=e.target.dataset.p;if(m)cart[m].q--;if(p)cart[p].q++;render()};
+$("#when").onchange=e=>$("#tw").style.display=e.target.value=="t"?"block":"none";
+const open=o=>{$("#cart").classList.toggle("on",o);$("#ov").classList.toggle("on",o);$("#cart").setAttribute("aria-hidden",!o)};
+$("#openCart").onclick=()=>open(true);$("#closeCart").onclick=$("#ov").onclick=()=>open(false);
+document.addEventListener("keydown",e=>{if(e.key=="Escape")open(false)});
+$("#callb").onclick=()=>location.href="tel:+79233525081";
+function receipt(){
+ const ks=Object.keys(cart).filter(k=>cart[k].q>0);let sum=0;
+ let t="Заказ с сайта (демо) — кофейня «Чилаут»\n\n"+ks.map((k,i)=>{const x=cart[k];sum+=x.p*x.q;return `${i+1}. ${x.n} × ${x.q} = ${rub(x.p*x.q)}`}).join("\n")+`\n\nИтого: ${rub(sum)}\n`;
+ const w=$("#when");t+="Время: "+(w.value=="t"?"к "+($("#time").value||"(время не указано)"):w.value)+"\n";
+ if($("#cm").value.trim())t+="Комментарий: "+$("#cm").value.trim()+"\n";return t;
+}
+$("#send").onclick=async()=>{
+ if(!Object.keys(cart).some(k=>cart[k].q>0)){toast("Добавьте позиции в заказ");return}
+ if($("#when").value=="t"&&!$("#time").value){toast("Укажите точное время");$("#time").focus();return}
+ const t=receipt(),r=$("#res");r.style.display="block";r.textContent=t;
+ let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+ toast(ok?"Чек скопирован. Вставьте его в чат ВКонтакте":"Скопируйте чек вручную из окна ниже");
+ setTimeout(()=>window.open("https://vk.me/club164284733","_blank","noopener"),ok?900:300);
+};
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+$("#burger").onclick=()=>{const o=$("#nav").classList.toggle("on");$("#burger").setAttribute("aria-expanded",o)};
+$("#nav").onclick=e=>{if(e.target.tagName=="A"){$("#nav").classList.remove("on");$("#burger").setAttribute("aria-expanded",false)}};
+// open/closed indicator in Achinsk time (UTC+7)
+(function(){const d=new Date(Date.now()+(new Date().getTimezoneOffset()+420)*6e4),m=d.getHours()*60+d.getMinutes(),o=m>=600&&m<1260,s=$("#openState");s.textContent=o?"Сейчас открыто":"Сейчас закрыто";s.classList.toggle("off",!o)})();
+const G=["Вафли","Зал","Кофе","Игры","Атмосфера","Десерты","Для компаний","Чилаут"];
+// Запасные фото Unsplash (бесплатная лицензия) — показываются, пока в папке img нет своих файлов
+const ST=["E8a5Hk4_wcc","8ycx27ysKxo","BubIZVqR1b0","RFHFV7lVQBY","fxsHxFwqngY"];
+$("#gal").innerHTML=G.map((t,i)=>`<div class="ph"><img src="img/gallery-${i+1}.jpg" alt="Кофейня Чилаут: ${t}" loading="lazy" data-i="${i}" data-t="${t}"><span>${t}</span></div>`).join("");
+document.querySelectorAll("#gal img").forEach(im=>im.addEventListener("error",()=>{
+ const i=+im.dataset.i,p=im.parentNode;
+ if(!im.dataset.st&&ST[i]){im.dataset.st=1;im.alt="Пример фото: кофе";im.src="https://unsplash.com/photos/"+ST[i]+"/download?force=true&w=800";p.querySelector("span").textContent="Фото для примера"}
+ else p.remove()}));
+draw();render();
+</script>
+</body>
+</html>
